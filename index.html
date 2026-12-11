@@ -43,7 +43,7 @@
   <div class="steps">
     <div class="step"><b>1</b>選一位喜歡的人物<br>按「下載（儲存影像）」，用分享選單存到相簿</div>
     <div class="step"><b>2</b>按「複製提示詞」<br>把文字複製起來</div>
-    <div class="step"><b>3</b>打開 Muse，上傳圖片<br>貼上提示詞，送出就好</div>
+    <div class="step"><b>3</b>打開 Muse，上傳圖片<br>貼上提示詞，送出就好<br>頭像和名字會一起換成這位人物</div>
   </div>
   <a class="pack-btn" href="https://github.com/SS-byte108/muse-avatar-pack/archive/refs/heads/main.zip">一次下載全部 16 位（zip，約 90 MB，iPhone 會存到「檔案」App）</a>
   <div class="grid" id="grid"></div>
@@ -51,26 +51,26 @@
 </div>
 <script>
 const chars = [
-  {no:"01", name:"墨崢", title:"冷面刺青型男", img:"avatars/01-buzz-cut-tattoo/named.jpg", thumb:"avatars/01-buzz-cut-tattoo/half.jpg"},
-  {no:"02", name:"晏然", title:"溫柔微笑的暖男", img:"avatars/02-short-hair-smile/named.jpg", thumb:"avatars/02-short-hair-smile/half.jpg"},
-  {no:"03", name:"鋒燁", title:"陽光健身教練", img:"avatars/A-gym/named.jpg", thumb:"avatars/A-gym/half.jpg"},
-  {no:"04", name:"凱澈", title:"籃球隊長", img:"avatars/B-basketball/named.jpg", thumb:"avatars/B-basketball/half.jpg"},
-  {no:"05", name:"阿野", title:"痞帥愛挑釁", img:"avatars/C-street/named.jpg", thumb:"avatars/C-street/half.jpg"},
-  {no:"06", name:"辰哥", title:"下班健身的職人", img:"avatars/D-office/named.jpg", thumb:"avatars/D-office/half.jpg"},
-  {no:"07", name:"小翔", title:"羽球搭檔", img:"avatars/E-badminton/named.jpg", thumb:"avatars/E-badminton/half.jpg"},
-  {no:"08", name:"冽川", title:"外冷內熱運動員", img:"avatars/F-outdoor-gym/named.jpg", thumb:"avatars/F-outdoor-gym/half.jpg"},
-  {no:"09", name:"嶼森", title:"戶外旅行攝影男友", img:"avatars/G-hiker/named.jpg", thumb:"avatars/G-hiker/half.jpg"},
-  {no:"10", name:"烈驍", title:"刺青拳擊手", img:"avatars/K-boxer/named.jpg", thumb:"avatars/K-boxer/half.jpg"},
-  {no:"11", name:"靳寒", title:"制服警官", img:"avatars/L-police/named.jpg", thumb:"avatars/L-police/half.jpg"},
-  {no:"12", name:"焰舞", title:"舞台 go-go 舞者", img:"avatars/M-stage/named.jpg", thumb:"avatars/M-stage/half.jpg"},
-  {no:"13", name:"救哥", title:"憨直消防員", img:"avatars/N-firefighter/named.jpg", thumb:"avatars/N-firefighter/half.jpg"},
-  {no:"14", name:"小澤", title:"夜晚派對咖", img:"avatars/P-night-city/named.jpg", thumb:"avatars/P-night-city/half.jpg"},
-  {no:"15", name:"浪仔", title:"衝浪浪子", img:"avatars/S-surfer/named.jpg", thumb:"avatars/S-surfer/half.jpg"},
-  {no:"16", name:"小黎", title:"毒舌傲嬌學弟", img:"avatars/T-campus/named.jpg", thumb:"avatars/T-campus/half.jpg"},
+  {no:"01", name:"墨崢", title:"冷面刺青型男", img:"avatars/01-buzz-cut-tattoo/named.jpg", thumb:"avatars/01-buzz-cut-tattoo/square.jpg"},
+  {no:"02", name:"晏然", title:"溫柔微笑的暖男", img:"avatars/02-short-hair-smile/named.jpg", thumb:"avatars/02-short-hair-smile/square.jpg"},
+  {no:"03", name:"鋒燁", title:"陽光健身教練", img:"avatars/A-gym/named.jpg", thumb:"avatars/A-gym/square.jpg"},
+  {no:"04", name:"凱澈", title:"籃球隊長", img:"avatars/B-basketball/named.jpg", thumb:"avatars/B-basketball/square.jpg"},
+  {no:"05", name:"阿野", title:"痞帥愛挑釁", img:"avatars/C-street/named.jpg", thumb:"avatars/C-street/square.jpg"},
+  {no:"06", name:"辰哥", title:"下班健身的職人", img:"avatars/D-office/named.jpg", thumb:"avatars/D-office/square.jpg"},
+  {no:"07", name:"小翔", title:"羽球搭檔", img:"avatars/E-badminton/named.jpg", thumb:"avatars/E-badminton/square.jpg"},
+  {no:"08", name:"冽川", title:"外冷內熱運動員", img:"avatars/F-outdoor-gym/named.jpg", thumb:"avatars/F-outdoor-gym/square.jpg"},
+  {no:"09", name:"嶼森", title:"戶外旅行攝影男友", img:"avatars/G-hiker/named.jpg", thumb:"avatars/G-hiker/square.jpg"},
+  {no:"10", name:"烈驍", title:"刺青拳擊手", img:"avatars/K-boxer/named.jpg", thumb:"avatars/K-boxer/square.jpg"},
+  {no:"11", name:"靳寒", title:"制服警官", img:"avatars/L-police/named.jpg", thumb:"avatars/L-police/square.jpg"},
+  {no:"12", name:"焰舞", title:"舞台 go-go 舞者", img:"avatars/M-stage/named.jpg", thumb:"avatars/M-stage/square.jpg"},
+  {no:"13", name:"救哥", title:"憨直消防員", img:"avatars/N-firefighter/named.jpg", thumb:"avatars/N-firefighter/square.jpg"},
+  {no:"14", name:"小澤", title:"夜晚派對咖", img:"avatars/P-night-city/named.jpg", thumb:"avatars/P-night-city/square.jpg"},
+  {no:"15", name:"浪仔", title:"衝浪浪子", img:"avatars/S-surfer/named.jpg", thumb:"avatars/S-surfer/square.jpg"},
+  {no:"16", name:"小黎", title:"毒舌傲嬌學弟", img:"avatars/T-campus/named.jpg", thumb:"avatars/T-campus/square.jpg"},
 ];
 const grid = document.getElementById("grid");
 chars.forEach(c => {
-  const prompt = `請把你的虛擬替身換成我上傳的這張圖片（${c.name}，${c.title}），照圖片的臉、髮型和穿著生成頭像。`;
+  const prompt = `請把你的虛擬替身換成我上傳的這張圖片（${c.name}，${c.title}），照圖片的臉、髮型和穿著生成頭像，並把你的名字改成${c.name}。`;
   const card = document.createElement("div");
   card.className = "card";
   card.innerHTML = `
