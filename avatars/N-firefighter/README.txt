@@ -1,4 +1,4 @@
-Character N (firefighter)
+13 — 救哥 憨直消防員
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg

@@ -1,4 +1,4 @@
-Character G (hiker)
+09 — 嶼森 戶外旅行攝影男友
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg

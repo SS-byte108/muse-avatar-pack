@@ -1,4 +1,4 @@
-Character E (badminton)
+07 — 小翔 羽球搭檔
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg

@@ -1,4 +1,4 @@
-Character K (boxer)
+10 — 烈驍 刺青拳擊手
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg

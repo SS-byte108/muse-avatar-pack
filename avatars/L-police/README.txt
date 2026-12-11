@@ -1,4 +1,4 @@
-Character L (police)
+11 — 靳寒 制服警官
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg

@@ -1,4 +1,4 @@
-Character D (office)
+06 — 辰哥 下班健身的職人
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg

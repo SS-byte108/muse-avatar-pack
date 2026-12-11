@@ -1,4 +1,4 @@
-Character T (campus)
+16 — 小黎 毒舌傲嬌學弟
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg

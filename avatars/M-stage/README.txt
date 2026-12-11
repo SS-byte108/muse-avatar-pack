@@ -1,4 +1,4 @@
-Character M (stage)
+12 — 焰舞 舞台 go-go 舞者
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg

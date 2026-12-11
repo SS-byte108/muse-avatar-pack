@@ -1,4 +1,4 @@
-Character F (outdoor-gym)
+08 — 冽川 外冷內熱運動員
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg

@@ -1,4 +1,4 @@
-Character C (street)
+05 — 阿野 痞帥愛挑釁
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg

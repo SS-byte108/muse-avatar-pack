@@ -1,4 +1,4 @@
-Character A (gym)
+03 — 鋒燁 陽光健身教練
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg

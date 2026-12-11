@@ -1,4 +1,4 @@
-Character B (basketball)
+04 — 凱澈 籃球隊長
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg

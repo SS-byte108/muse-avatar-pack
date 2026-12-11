@@ -1,4 +1,4 @@
-Character S (surfer)
+15 — 浪仔 衝浪浪子
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg

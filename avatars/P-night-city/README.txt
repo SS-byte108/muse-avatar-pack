@@ -1,4 +1,4 @@
-Character P (night-city)
+14 — 小澤 夜晚派對咖
 Main image: full.jpg
 Head/avatar crop: head.jpg
 Portrait: portrait.jpg / portrait_beauty.jpg
