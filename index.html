@@ -26,6 +26,7 @@
   .btn.primary { background: #111; color: #fff; }
   .prompt { display: none; }
   .copied { color: #0a7d2c; font-size: 13px; margin-top: 6px; min-height: 18px; }
+  .hint { color: #888; font-size: 13px; margin-top: 6px; min-height: 18px; }
   footer { text-align: center; color: #888; font-size: 13px; padding: 24px; }
   @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } }
 </style>
@@ -37,11 +38,11 @@
 </header>
 <div class="wrap">
   <div class="steps">
-    <div class="step"><b>1</b>選一位喜歡的人物<br>按「下載這張圖」</div>
+    <div class="step"><b>1</b>選一位喜歡的人物<br>按「下載這張圖」，用分享選單存到相簿</div>
     <div class="step"><b>2</b>按「複製提示詞」<br>把文字複製起來</div>
     <div class="step"><b>3</b>打開 Muse，上傳圖片<br>貼上提示詞，送出就好</div>
   </div>
-  <a class="pack-btn" href="https://github.com/SS-byte108/muse-avatar-pack/archive/refs/heads/main.zip">一次下載全部 16 位（zip，約 90 MB）</a>
+  <a class="pack-btn" href="https://github.com/SS-byte108/muse-avatar-pack/archive/refs/heads/main.zip">一次下載全部 16 位（zip，約 90 MB，iPhone 會存到「檔案」App）</a>
   <div class="grid" id="grid"></div>
   <footer>免費下載，喜歡就拿去用，用時標一下是我做的就好。<br>人物是 AI 生成的，不是真人。原圖來自 Leonardo.ai。</footer>
 </div>
@@ -75,15 +76,29 @@ chars.forEach(c => {
       <div class="no">No.${c.no}</div>
       <h2>${c.name}</h2>
       <div class="title">${c.title}</div>
-      <a class="btn primary" href="${c.img}" download>下載這張圖</a>
-      <button class="btn" type="button">複製提示詞</button>
+      <button class="btn primary dl-btn" type="button">下載這張圖</button>
+      <button class="btn copy-btn" type="button">複製提示詞</button>
       <div class="copied"></div>
+      <div class="hint">iPhone：按分享 → 儲存影像，就會存到相簿；或長按圖片 → 加入照片</div>
     </div>`;
-  const btn = card.querySelector("button");
+  const btn = card.querySelector(".copy-btn");
   const note = card.querySelector(".copied");
   btn.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(prompt); note.textContent = "已複製！去 Muse 上傳圖片、貼上就好"; }
     catch (e) { note.textContent = prompt; }
+  });
+  const dlBtn = card.querySelector(".dl-btn");
+  dlBtn.addEventListener("click", async () => {
+    try {
+      const res = await fetch(c.img);
+      const blob = await res.blob();
+      const file = new File([blob], c.img.split("/").pop(), { type: blob.type || "image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file] });
+        return;
+      }
+    } catch (e) { /* fall through to open image */ }
+    window.open(c.img, "_blank");
   });
   grid.appendChild(card);
 });
