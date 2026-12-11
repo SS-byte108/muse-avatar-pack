@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse 虛擬頭貼包｜免費 16 位人物</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; background: #fafafa; color: #222; line-height: 1.6; }
+  header { background: #111; color: #fff; padding: 48px 20px 40px; text-align: center; }
+  header h1 { font-size: 28px; margin-bottom: 8px; }
+  header p { color: #ccc; font-size: 16px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+  .step { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 16px; text-align: center; }
+  .step b { display: block; font-size: 28px; margin-bottom: 4px; }
+  .pack-btn { display: block; text-align: center; background: #111; color: #fff; text-decoration: none; padding: 16px; border-radius: 12px; font-size: 18px; margin: 8px 0 32px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; overflow: hidden; }
+  .card img { width: 100%; height: 300px; object-fit: cover; object-position: top; display: block; background: #eee; }
+  .card .body { padding: 14px; }
+  .card .no { font-size: 12px; color: #888; }
+  .card h2 { font-size: 20px; margin: 2px 0; }
+  .card .title { color: #666; font-size: 14px; margin-bottom: 12px; }
+  .btn { display: block; width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #111; background: #fff; color: #111; font-size: 15px; cursor: pointer; text-align: center; text-decoration: none; margin-top: 8px; }
+  .btn.primary { background: #111; color: #fff; }
+  .prompt { display: none; }
+  .copied { color: #0a7d2c; font-size: 13px; margin-top: 6px; min-height: 18px; }
+  footer { text-align: center; color: #888; font-size: 13px; padding: 24px; }
+  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Muse 虛擬頭貼包</h1>
+  <p>免費 16 位人物，喜歡哪位就帶走，拿去當你的 Muse 頭像</p>
+</header>
+<div class="wrap">
+  <div class="steps">
+    <div class="step"><b>1</b>選一位喜歡的人物<br>按「下載這張圖」</div>
+    <div class="step"><b>2</b>按「複製提示詞」<br>把文字複製起來</div>
+    <div class="step"><b>3</b>打開 Muse，上傳圖片<br>貼上提示詞，送出就好</div>
+  </div>
+  <a class="pack-btn" href="https://github.com/SS-byte108/muse-avatar-pack/archive/refs/heads/main.zip">一次下載全部 16 位（zip，約 90 MB）</a>
+  <div class="grid" id="grid"></div>
+  <footer>免費下載，喜歡就拿去用，用時標一下是我做的就好。<br>人物是 AI 生成的，不是真人。原圖來自 Leonardo.ai。</footer>
+</div>
+<script>
+const chars = [
+  {no:"01", name:"平頭刺青", title:"短髮・刺青・家居", img:"avatars/01-buzz-cut-tattoo/muse-avatar.webp"},
+  {no:"02", name:"短髮微笑", title:"短髮・微笑・家居", img:"avatars/02-short-hair-smile/muse-avatar.webp"},
+  {no:"03", name:"鋒燁", title:"陽光健身教練", img:"avatars/A-gym/half.jpg"},
+  {no:"04", name:"凱澈", title:"籃球隊長", img:"avatars/B-basketball/half.jpg"},
+  {no:"05", name:"阿野", title:"痞帥愛挑釁", img:"avatars/C-street/half.jpg"},
+  {no:"06", name:"辰哥", title:"下班健身的職人", img:"avatars/D-office/half.jpg"},
+  {no:"07", name:"小翔", title:"羽球搭檔", img:"avatars/E-badminton/half.jpg"},
+  {no:"08", name:"冽川", title:"外冷內熱運動員", img:"avatars/F-outdoor-gym/half.jpg"},
+  {no:"09", name:"嶼森", title:"戶外旅行攝影男友", img:"avatars/G-hiker/half.jpg"},
+  {no:"10", name:"烈驍", title:"刺青拳擊手", img:"avatars/K-boxer/half.jpg"},
+  {no:"11", name:"靳寒", title:"制服警官", img:"avatars/L-police/half.jpg"},
+  {no:"12", name:"焰舞", title:"舞台 go-go 舞者", img:"avatars/M-stage/half.jpg"},
+  {no:"13", name:"救哥", title:"憨直消防員", img:"avatars/N-firefighter/half.jpg"},
+  {no:"14", name:"小澤", title:"夜晚派對咖", img:"avatars/P-night-city/half.jpg"},
+  {no:"15", name:"浪仔", title:"衝浪浪子", img:"avatars/S-surfer/half.jpg"},
+  {no:"16", name:"小黎", title:"毒舌傲嬌學弟", img:"avatars/T-campus/half.jpg"},
+];
+const grid = document.getElementById("grid");
+chars.forEach(c => {
+  const prompt = `請把你的虛擬替身換成我上傳的這張圖片（${c.name}，${c.title}），照圖片的臉、髮型和穿著生成頭像。`;
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <img src="${c.img}" alt="${c.name}" loading="lazy">
+    <div class="body">
+      <div class="no">No.${c.no}</div>
+      <h2>${c.name}</h2>
+      <div class="title">${c.title}</div>
+      <a class="btn primary" href="${c.img}" download>下載這張圖</a>
+      <button class="btn" type="button">複製提示詞</button>
+      <div class="copied"></div>
+    </div>`;
+  const btn = card.querySelector("button");
+  const note = card.querySelector(".copied");
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(prompt); note.textContent = "已複製！去 Muse 上傳圖片、貼上就好"; }
+    catch (e) { note.textContent = prompt; }
+  });
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
