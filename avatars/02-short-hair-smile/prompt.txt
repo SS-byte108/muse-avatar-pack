@@ -1,0 +1,13 @@
+02 — 短髮微笑版 / Short Hair + Smile
+
+Prompt:
+Full body photo of a muscular athletic young East Asian man in his late 20s, short dark hair with a slightly longer top, light tan skin, subtle smirk, shirtless with defined abs, wearing dark teal green lounge shorts with white side stripe and white mid-calf crew socks with smooth rounded sock toes (regular socks, not toe socks, not split-toe), no shoes, standing relaxed on a warm wooden floor in a cozy bedroom, soft window light, hands at sides, head to toe visible, realistic photography, sharp focus. Avoid: shoes, sneakers, slippers, toe socks, split toe socks, nude, underwear, explicit, deformed hands, deformed feet, cropped feet, text, watermark
+
+Model: Lucid Origin
+Seed: 1785834862
+Size: 832 x 1248
+Style: Dynamic
+Mode: Fast
+Created: Tue, Nov 17, 2026 2:51 PM
+Creator: AceWebCraft7257
+Source: https://app.leonardo.ai/generation/image/full-body-photo-muscular-athletic-young-east-asian-1f30b26a-817c-4b39-99e5-67fa7e9105a0
