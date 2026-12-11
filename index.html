@@ -17,7 +17,7 @@
   .pack-btn { display: block; text-align: center; background: #111; color: #fff; text-decoration: none; padding: 16px; border-radius: 12px; font-size: 18px; margin: 8px 0 32px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
   .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; overflow: hidden; }
-  .card img { width: 100%; aspect-ratio: 2 / 3; height: auto; object-fit: cover; object-position: top; display: block; background: #eee; }
+  .card img { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; object-position: 50% 20%; display: block; background: #eee; }
   .card .body { padding: 14px; }
   .card .no { font-size: 12px; color: #888; }
   .card h2 { font-size: 20px; margin: 2px 0; }
@@ -51,22 +51,22 @@
 </div>
 <script>
 const chars = [
-  {no:"01", name:"墨崢", title:"冷面刺青型男", img:"avatars/01-buzz-cut-tattoo/named.jpg"},
-  {no:"02", name:"晏然", title:"溫柔微笑的暖男", img:"avatars/02-short-hair-smile/named.jpg"},
-  {no:"03", name:"鋒燁", title:"陽光健身教練", img:"avatars/A-gym/named.jpg"},
-  {no:"04", name:"凱澈", title:"籃球隊長", img:"avatars/B-basketball/named.jpg"},
-  {no:"05", name:"阿野", title:"痞帥愛挑釁", img:"avatars/C-street/named.jpg"},
-  {no:"06", name:"辰哥", title:"下班健身的職人", img:"avatars/D-office/named.jpg"},
-  {no:"07", name:"小翔", title:"羽球搭檔", img:"avatars/E-badminton/named.jpg"},
-  {no:"08", name:"冽川", title:"外冷內熱運動員", img:"avatars/F-outdoor-gym/named.jpg"},
-  {no:"09", name:"嶼森", title:"戶外旅行攝影男友", img:"avatars/G-hiker/named.jpg"},
-  {no:"10", name:"烈驍", title:"刺青拳擊手", img:"avatars/K-boxer/named.jpg"},
-  {no:"11", name:"靳寒", title:"制服警官", img:"avatars/L-police/named.jpg"},
-  {no:"12", name:"焰舞", title:"舞台 go-go 舞者", img:"avatars/M-stage/named.jpg"},
-  {no:"13", name:"救哥", title:"憨直消防員", img:"avatars/N-firefighter/named.jpg"},
-  {no:"14", name:"小澤", title:"夜晚派對咖", img:"avatars/P-night-city/named.jpg"},
-  {no:"15", name:"浪仔", title:"衝浪浪子", img:"avatars/S-surfer/named.jpg"},
-  {no:"16", name:"小黎", title:"毒舌傲嬌學弟", img:"avatars/T-campus/named.jpg"},
+  {no:"01", name:"墨崢", title:"冷面刺青型男", img:"avatars/01-buzz-cut-tattoo/named.jpg", thumb:"avatars/01-buzz-cut-tattoo/half.jpg"},
+  {no:"02", name:"晏然", title:"溫柔微笑的暖男", img:"avatars/02-short-hair-smile/named.jpg", thumb:"avatars/02-short-hair-smile/half.jpg"},
+  {no:"03", name:"鋒燁", title:"陽光健身教練", img:"avatars/A-gym/named.jpg", thumb:"avatars/A-gym/half.jpg"},
+  {no:"04", name:"凱澈", title:"籃球隊長", img:"avatars/B-basketball/named.jpg", thumb:"avatars/B-basketball/half.jpg"},
+  {no:"05", name:"阿野", title:"痞帥愛挑釁", img:"avatars/C-street/named.jpg", thumb:"avatars/C-street/half.jpg"},
+  {no:"06", name:"辰哥", title:"下班健身的職人", img:"avatars/D-office/named.jpg", thumb:"avatars/D-office/half.jpg"},
+  {no:"07", name:"小翔", title:"羽球搭檔", img:"avatars/E-badminton/named.jpg", thumb:"avatars/E-badminton/half.jpg"},
+  {no:"08", name:"冽川", title:"外冷內熱運動員", img:"avatars/F-outdoor-gym/named.jpg", thumb:"avatars/F-outdoor-gym/half.jpg"},
+  {no:"09", name:"嶼森", title:"戶外旅行攝影男友", img:"avatars/G-hiker/named.jpg", thumb:"avatars/G-hiker/half.jpg"},
+  {no:"10", name:"烈驍", title:"刺青拳擊手", img:"avatars/K-boxer/named.jpg", thumb:"avatars/K-boxer/half.jpg"},
+  {no:"11", name:"靳寒", title:"制服警官", img:"avatars/L-police/named.jpg", thumb:"avatars/L-police/half.jpg"},
+  {no:"12", name:"焰舞", title:"舞台 go-go 舞者", img:"avatars/M-stage/named.jpg", thumb:"avatars/M-stage/half.jpg"},
+  {no:"13", name:"救哥", title:"憨直消防員", img:"avatars/N-firefighter/named.jpg", thumb:"avatars/N-firefighter/half.jpg"},
+  {no:"14", name:"小澤", title:"夜晚派對咖", img:"avatars/P-night-city/named.jpg", thumb:"avatars/P-night-city/half.jpg"},
+  {no:"15", name:"浪仔", title:"衝浪浪子", img:"avatars/S-surfer/named.jpg", thumb:"avatars/S-surfer/half.jpg"},
+  {no:"16", name:"小黎", title:"毒舌傲嬌學弟", img:"avatars/T-campus/named.jpg", thumb:"avatars/T-campus/half.jpg"},
 ];
 const grid = document.getElementById("grid");
 chars.forEach(c => {
@@ -74,7 +74,7 @@ chars.forEach(c => {
   const card = document.createElement("div");
   card.className = "card";
   card.innerHTML = `
-    <img src="${c.img}" alt="${c.name}" loading="lazy">
+    <img src="${c.thumb}" alt="${c.name}" loading="lazy">
     <div class="body">
       <div class="no">No.${c.no}</div>
       <h2>${c.name}</h2>
